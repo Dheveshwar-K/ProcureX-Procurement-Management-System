@@ -160,8 +160,8 @@ export const registerUser = async (req, res) => {
       message : "User registered successfully",
     })
   }catch(error){ 
-    logger.error("error in delete user",{
-     error:err.message ,
+    logger.error("Error registering user",{
+     error:error.message ,
      email:req.body.email
     })
     res.status(500).json({
@@ -200,7 +200,7 @@ export const loginUser = async (req,res) => {
     res.cookie("token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 24 * 60 * 60 * 1000 // 1 day
     })
 

@@ -4,3 +4,7 @@
 {"level":"info","message":"User Updated","timestamp":"2026-12-08T12:30:40.709Z","userId":"6b17f870f42076e329009e26"}
 {"level":"info","message":"User Added","timestamp":"2026-12-08T12:30:40.970Z","userId":"6b17f870f42076e329009e27"}
 {"level":"info","message":"User Deleted","timestamp":"2026-12-08T12:30:41.139Z","userId":"6b17f870f42076e329009e27"}
+{"level":"info","message":"All users fetched","timestamp":"2026-12-09T16:16:06.866Z"}
+{"level":"info","message":"All users fetched","timestamp":"2026-12-09T16:16:06.986Z"}
+{"error":"Illegal arguments: undefined, number","level":"error","message":"Error registering user","timestamp":"2026-12-09T16:21:26.646Z"}
+{"level":"info","message":"User Registered","timestamp":"2026-12-09T16:24:37.897Z","userId":"6b1980c521f09f90eec8bd38"}

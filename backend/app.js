@@ -18,11 +18,14 @@ app.use(cors({
 //read json data from request body 
 app.use(express.json()); 
 app.use("/api/ai",aiRouter); 
-app.use(express.json())
 //read cookies
 app.use(cookieParser());
 // Adding Security to the App
 app.use(helmet())
+
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
 
 app.use("/api/users", userRouter)
 

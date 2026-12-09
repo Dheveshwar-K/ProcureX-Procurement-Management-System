@@ -4,8 +4,6 @@
 //     console.log(`server running on Port ${PORT}`)
 // }) 
 
-import dns from "node:dns";
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
 import dotenv from "dotenv"; 
 import { createServer } from "node:http"; 
 import {Server } from "socket.io"; 
@@ -14,7 +12,7 @@ import app from "./app.js";
 import connectDB from "./config/db.js"; 
 import socketAuth from "./middleware/socketAuth.js";
 
-const PORT=process.env.PORT ; 
+const PORT=process.env.PORT || 5000; 
 
 
 

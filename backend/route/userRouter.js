@@ -6,12 +6,12 @@ import { getProfile } from "../controller/userController.js"
 import authMiddleware from "../middleware/authMiddleWare.js"
 import roleMiddleWare from "../middleware/roleMiddleWare.js" 
 const router =express.Router()
+router.post("/register", registerUser)
+router.post("/login", loginUser)
+router.get("/profile", authMiddleware, getProfile)
 // //  router.get("/",getUsers)
 // //  router.post("/",upload.single("file"),authMiddleware,roleMiddleWare ,validateSchema, addUser) 
 // // admin and user can access list ... 
-// router.post("/register", registerUser)
-// router.post("/login", loginUser) 
-// router.get("/profile", authMiddleware, getProfile)
 // // router.post("/",authMiddleware,roleMiddleWare,validateSchema, addUser)
 // router.post("/",authMiddleware,roleMiddleWare("admin"), addUser)
 // router.get("/",authMiddleware,roleMiddleWare("admin","user"),getUsers);  
