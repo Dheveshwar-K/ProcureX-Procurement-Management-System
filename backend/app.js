@@ -56,7 +56,7 @@ import aiRouter from "./route/aiRouter.js";
 const app = express();
 
 const allowedOrigins = [
-  "https://procure-x-procurement-management-system-58nheugo8.vercel.app",
+  // "https://procure-x-procurement-management-system-58nheugo8.vercel.app",
   "https://procure-x-procurement-management-sy.vercel.app",
   "http://localhost:5173",
   "http://localhost:5174",
