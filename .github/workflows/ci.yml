@@ -50,7 +50,7 @@ jobs:
         working-directory: backend
 
     env:
-      MONGO_URI: ${{ secrets.MONGO_URI }}
+      MONGO_URL: ${{ secrets.MONGO_URL }}
       CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
       CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
@@ -71,8 +71,8 @@ jobs:
 
       - name: Verify MongoDB configuration
         run: |
-          if [ -z "$MONGO_URI" ]; then
-            echo "ERROR: MONGO_URI is missing"
+          if [ -z "$MONGO_URL" ]; then
+            echo "ERROR: MONGO_URL is missing"
             exit 1
           fi
           echo "MongoDB environment variable is configured"
