@@ -583,6 +583,10 @@ describe("ProcureX Enterprise Procurement API Suite", () => {
       amount: 10000,
       reason: "Q2 reallocation",
     });
+
+    console.log("BUDGET TRANSFER STATUS:", xferRes.statusCode);
+    console.log("BUDGET TRANSFER RESPONSE:", xferRes.body);
+
     expect(xferRes.statusCode).toBe(200);
     expect(xferRes.body.fromBudget.allocatedAmount).toBe(490000);
     expect(xferRes.body.toBudget.allocatedAmount).toBe(110000);
