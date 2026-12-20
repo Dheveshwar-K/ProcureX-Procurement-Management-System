@@ -65,7 +65,10 @@ beforeAll(async () => {
     email: adminUser.email,
     password: "AdminPass@123",
   });
-  expect(loginRes.statusCode).toBe(200);
+  console.log("ADMIN LOGIN STATUS:", loginRes.statusCode);
+console.log("ADMIN LOGIN RESPONSE:", loginRes.body);
+
+expect(loginRes.statusCode).toBe(200);
 }, 30000);
 
 afterAll(async () => {
