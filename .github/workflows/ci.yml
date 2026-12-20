@@ -49,6 +49,12 @@ jobs:
       run:
         working-directory: backend
 
+    env:
+      MONGO_URI: ${{ secrets.MONGO_URI }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -63,5 +69,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Verify MongoDB configuration
+        run: |
+          if [ -z "$MONGO_URI" ]; then
+            echo "ERROR: MONGO_URI is missing"
+            exit 1
+          fi
+          echo "MongoDB environment variable is configured"
+
       - name: Run backend tests
-        run: npm test -- --runInBand --passWithNoTests
+        run: npm test -- --runInBand
