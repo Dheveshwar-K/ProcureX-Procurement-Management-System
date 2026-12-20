@@ -50,7 +50,7 @@ jobs:
         working-directory: backend
 
     env:
-      MONGO_URI: ${{ secrets.MONGO_URI }}
+      MONGO_URL: ${{ secrets.MONGO_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
       CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
