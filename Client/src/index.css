@@ -128,3 +128,93 @@
     @apply font-sans;
     }
 }
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+@keyframes pxFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pxFloatSoft {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.015);
+  }
+}
+
+@keyframes pxFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pxBarGrow {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes pxBarWidth {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.px-animate-float {
+  animation: pxFloat 5s ease-in-out infinite;
+}
+
+.px-animate-float-soft {
+  animation: pxFloatSoft 4.2s ease-in-out infinite;
+}
+
+.px-animate-fade-up {
+  animation: pxFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.px-animate-bar-y {
+  animation: pxBarGrow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.px-animate-bar-x {
+  animation: pxBarWidth 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-animate-float,
+  .px-animate-float-soft,
+  .px-animate-fade-up,
+  .px-animate-bar-y,
+  .px-animate-bar-x {
+    animation: none !important;
+  }
+}

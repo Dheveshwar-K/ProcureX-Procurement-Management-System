@@ -1,20 +1,25 @@
-// Code to connect with DB 
-import mongoose from "mongoose"; 
-async function connectDB(){
-    try{
-        await mongoose.connect(process.env.MONGO_URL); 
-        console.log("MongoDB connected Successfully ... ");  
+import dns from "node:dns";
+import mongoose from "mongoose";
+
+const connectDB = async () => {
+  try {
+    const mongoUri = process.env.MONGO_URI || process.env.MONGO_URL;
+    if (!mongoUri) {
+      throw new Error("MongoDB connection string (MONGO_URI / MONGO_URL) is missing in backend/.env");
     }
-<<<<<<<< HEAD:Full Stack Intern/backend/config/db.js
-    catch (error) {
-        console.log("DataBase connection failed ...", error.message);
-        throw error;
-}
-========
-    catch(error){
-        console.log("DataBase connection failed ... "); 
-        console.log(error.message); 
+    if (mongoUri.startsWith("mongodb+srv://")) {
+      dns.setServers(["8.8.8.8", "8.8.4.4"]);
     }
->>>>>>>> bb1536efcd269682b450eb6633f03ed74314df82:backend/config/db.js
-} 
-export default connectDB; 
+    await mongoose.connect(mongoUri, {
+      serverSelectionTimeoutMS: 30000,
+      socketTimeoutMS: 45000,
+      family: 4,
+    });
+    console.log("MongoDB Connected...");
+  } catch (error) {
+    console.error("DataBase connection failed ...", error.message);
+    throw error;
+  }
+};
+
+export default connectDB;

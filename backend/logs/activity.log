@@ -8,3 +8,58 @@
 {"level":"info","message":"All users fetched","timestamp":"2026-12-09T16:16:06.986Z"}
 {"error":"Illegal arguments: undefined, number","level":"error","message":"Error registering user","timestamp":"2026-12-09T16:21:26.646Z"}
 {"level":"info","message":"User Registered","timestamp":"2026-12-09T16:24:37.897Z","userId":"6b1980c521f09f90eec8bd38"}
+{"entityId":"6b1a6aa8612c2ce0ce48225e","entityIdentifier":"dheveshwar300@gmail.com","level":"info","message":"USER_REGISTERED [User]","result":"SUCCESS","timestamp":"2026-12-10T09:02:32.780Z"}
+{"entityId":"6b1a6aa8612c2ce0ce48225e","entityIdentifier":"dheveshwar300@gmail.com","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:02:36.153Z"}
+{"entityId":"6b1a6b055cfb9c23fd3000ed","entityIdentifier":"pxtest_1796893441013_admin@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:04:09.628Z"}
+{"entityId":"6b1a6b0a5cfb9c23fd3000ef","entityIdentifier":"pxtest_1796893441013_emp@procurex.test","level":"info","message":"USER_REGISTERED [User]","result":"SUCCESS","timestamp":"2026-12-10T09:04:10.448Z"}
+{"entityId":"6b1a6b0a5cfb9c23fd3000ef","entityIdentifier":"pxtest_1796893441013_emp@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:04:11.268Z"}
+{"entityId":"6b1a6b0c5cfb9c23fd3000f4","entityIdentifier":"SUP-2026-0001","level":"info","message":"SUPPLIER_CREATED [Supplier]","result":"SUCCESS","timestamp":"2026-12-10T09:04:13.010Z"}
+{"entityId":"6b1a6b0c5cfb9c23fd3000f4","entityIdentifier":"SUP-2026-0001","level":"info","message":"SUPPLIER_ONBOARDING_UPDATED [Supplier]","result":"SUCCESS","timestamp":"2026-12-10T09:04:14.454Z"}
+{"entityId":"6b1a6b0e5cfb9c23fd3000f7","entityIdentifier":"PXTEST_1796893441013-SKU-1","level":"info","message":"PRODUCT_CREATED [Product]","result":"SUCCESS","timestamp":"2026-12-10T09:04:15.261Z"}
+{"entityId":"6b1a6b0f5cfb9c23fd3000fa","entityIdentifier":"pxtest_1796893441013_Dept (FY2026-27)","level":"info","message":"BUDGET_CREATED [Budget]","result":"SUCCESS","timestamp":"2026-12-10T09:04:16.389Z"}
+{"entityId":"6b1a6b135cfb9c23fd3000fd","entityIdentifier":"PR-2026-0001","level":"info","message":"REQUISITION_SUBMITTED [PurchaseRequisition]","result":"SUCCESS","timestamp":"2026-12-10T09:04:19.683Z"}
+{"entityId":"6b1a6b135cfb9c23fd3000fd","entityIdentifier":"PR-2026-0001","level":"info","message":"REQUISITION_APPROVED [PurchaseRequisition]","result":"SUCCESS","timestamp":"2026-12-10T09:04:22.759Z"}
+{"entityId":"6b1a6b175cfb9c23fd300111","entityIdentifier":"RFQ-2026-0001","level":"info","message":"RFQ_CREATED [RFQ]","result":"SUCCESS","timestamp":"2026-12-10T09:04:24.073Z"}
+{"entityId":"6b1a6b5613cb8cec4dc1f48b","entityIdentifier":"pxtest_1796893523137_admin@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:05:31.961Z"}
+{"entityId":"6b1a6b5c13cb8cec4dc1f48d","entityIdentifier":"pxtest_1796893523137_emp@procurex.test","level":"info","message":"USER_REGISTERED [User]","result":"SUCCESS","timestamp":"2026-12-10T09:05:32.886Z"}
+{"entityId":"6b1a6b5c13cb8cec4dc1f48d","entityIdentifier":"pxtest_1796893523137_emp@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:05:33.715Z"}
+{"entityId":"6b1a6b5f13cb8cec4dc1f492","entityIdentifier":"SUP-2026-0001","level":"info","message":"SUPPLIER_CREATED [Supplier]","result":"SUCCESS","timestamp":"2026-12-10T09:05:35.658Z"}
+{"entityId":"6b1a6b5f13cb8cec4dc1f492","entityIdentifier":"SUP-2026-0001","level":"info","message":"SUPPLIER_ONBOARDING_UPDATED [Supplier]","result":"SUCCESS","timestamp":"2026-12-10T09:05:40.053Z"}
+{"entityId":"6b1a6b6413cb8cec4dc1f495","entityIdentifier":"PXTEST_1796893523137-SKU-1","level":"info","message":"PRODUCT_CREATED [Product]","result":"SUCCESS","timestamp":"2026-12-10T09:05:41.080Z"}
+{"entityId":"6b1a6b6513cb8cec4dc1f498","entityIdentifier":"pxtest_1796893523137_Dept (FY2026-27)","level":"info","message":"BUDGET_CREATED [Budget]","result":"SUCCESS","timestamp":"2026-12-10T09:05:41.690Z"}
+{"entityId":"6b1a6b6613cb8cec4dc1f49b","entityIdentifier":"PR-2026-0001","level":"info","message":"REQUISITION_SUBMITTED [PurchaseRequisition]","result":"SUCCESS","timestamp":"2026-12-10T09:05:42.931Z"}
+{"entityId":"6b1a6b6613cb8cec4dc1f49b","entityIdentifier":"PR-2026-0001","level":"info","message":"REQUISITION_APPROVED [PurchaseRequisition]","result":"SUCCESS","timestamp":"2026-12-10T09:05:45.182Z"}
+{"entityId":"6b1a6b6913cb8cec4dc1f4a9","entityIdentifier":"RFQ-2026-0001","level":"info","message":"RFQ_CREATED [RFQ]","result":"SUCCESS","timestamp":"2026-12-10T09:05:46.105Z"}
+{"entityId":"6b1a6b6b13cb8cec4dc1f4b1","entityIdentifier":"QUO-2026-0002","level":"info","message":"QUOTATION_RECORDED [Quotation]","result":"SUCCESS","timestamp":"2026-12-10T09:05:48.657Z"}
+{"entityId":"6b1a6b6913cb8cec4dc1f4a9","entityIdentifier":"RFQ-2026-0001","level":"info","message":"QUOTATION_SELECTED [RFQ]","result":"SUCCESS","timestamp":"2026-12-10T09:05:50.802Z"}
+{"entityId":"6b1a6b6f13cb8cec4dc1f4bc","entityIdentifier":"PO-2026-0001","level":"info","message":"PO_CREATED [PurchaseOrder]","result":"SUCCESS","timestamp":"2026-12-10T09:05:52.658Z"}
+{"entityId":"6b1a6b7213cb8cec4dc1f4cb","entityIdentifier":"pxtest_1796893523137_fin@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:05:55.116Z"}
+{"entityId":"6b1a7273537711eb305b66cc","entityIdentifier":"pxtest_1796895343390_admin@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:35:50.083Z"}
+{"entityId":"6b1a7276537711eb305b66ce","entityIdentifier":"pxtest_1796895343390_emp@procurex.test","level":"info","message":"USER_REGISTERED [User]","result":"SUCCESS","timestamp":"2026-12-10T09:35:50.600Z"}
+{"entityId":"6b1a7276537711eb305b66ce","entityIdentifier":"pxtest_1796895343390_emp@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:35:51.310Z"}
+{"entityId":"6b1a7278537711eb305b66d3","entityIdentifier":"SUP-2026-0001","level":"info","message":"SUPPLIER_CREATED [Supplier]","result":"SUCCESS","timestamp":"2026-12-10T09:35:52.849Z"}
+{"entityId":"6b1a7278537711eb305b66d3","entityIdentifier":"SUP-2026-0001","level":"info","message":"SUPPLIER_ONBOARDING_UPDATED [Supplier]","result":"SUCCESS","timestamp":"2026-12-10T09:35:53.768Z"}
+{"entityId":"6b1a7279537711eb305b66d6","entityIdentifier":"PXTEST_1796895343390-SKU-1","level":"info","message":"PRODUCT_CREATED [Product]","result":"SUCCESS","timestamp":"2026-12-10T09:35:54.179Z"}
+{"entityId":"6b1a727a537711eb305b66d9","entityIdentifier":"pxtest_1796895343390_Dept (FY2026-27)","level":"info","message":"BUDGET_CREATED [Budget]","result":"SUCCESS","timestamp":"2026-12-10T09:35:54.491Z"}
+{"entityId":"6b1a727a537711eb305b66dc","entityIdentifier":"PR-2026-0001","level":"info","message":"REQUISITION_SUBMITTED [PurchaseRequisition]","result":"SUCCESS","timestamp":"2026-12-10T09:35:55.407Z"}
+{"entityId":"6b1a727a537711eb305b66dc","entityIdentifier":"PR-2026-0001","level":"info","message":"REQUISITION_APPROVED [PurchaseRequisition]","result":"SUCCESS","timestamp":"2026-12-10T09:35:56.838Z"}
+{"entityId":"6b1a727d537711eb305b66ea","entityIdentifier":"RFQ-2026-0001","level":"info","message":"RFQ_CREATED [RFQ]","result":"SUCCESS","timestamp":"2026-12-10T09:35:57.659Z"}
+{"entityId":"6b1a727e537711eb305b66f2","entityIdentifier":"QUO-2026-0002","level":"info","message":"QUOTATION_RECORDED [Quotation]","result":"SUCCESS","timestamp":"2026-12-10T09:35:58.892Z"}
+{"entityId":"6b1a727d537711eb305b66ea","entityIdentifier":"RFQ-2026-0001","level":"info","message":"QUOTATION_SELECTED [RFQ]","result":"SUCCESS","timestamp":"2026-12-10T09:36:00.733Z"}
+{"entityId":"6b1a7282537711eb305b66fd","entityIdentifier":"PO-2026-0001","level":"info","message":"PO_CREATED [PurchaseOrder]","result":"SUCCESS","timestamp":"2026-12-10T09:36:03.497Z"}
+{"entityId":"6b1a7284537711eb305b670c","entityIdentifier":"pxtest_1796895343390_dept@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:36:06.148Z"}
+{"entityId":"6b1a7284537711eb305b670d","entityIdentifier":"pxtest_1796895343390_proc@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:36:06.150Z"}
+{"entityId":"6b1a7284537711eb305b670e","entityIdentifier":"pxtest_1796895343390_fin@procurex.test","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T09:36:06.152Z"}
+{"entityId":"6b1a7282537711eb305b66fd","entityIdentifier":"PO-2026-0001","level":"info","message":"PO_APPROVED [PurchaseOrder]","result":"SUCCESS","timestamp":"2026-12-10T09:36:07.490Z"}
+{"entityId":"6b1a7282537711eb305b66fd","entityIdentifier":"PO-2026-0001","level":"info","message":"PO_APPROVED [PurchaseOrder]","result":"SUCCESS","timestamp":"2026-12-10T09:36:09.015Z"}
+{"entityId":"6b1a7282537711eb305b66fd","entityIdentifier":"PO-2026-0001","level":"info","message":"PO_STATUS_UPDATED [PurchaseOrder]","result":"SUCCESS","timestamp":"2026-12-10T09:36:11.690Z"}
+{"entityId":"6b1a728e537711eb305b6733","entityIdentifier":"GRN-2026-0001","level":"info","message":"GRN_CREATED [GoodsReceipt]","result":"SUCCESS","timestamp":"2026-12-10T09:36:15.066Z"}
+{"entityId":"6b1a7290537711eb305b673d","entityIdentifier":"PXTEST_1796895343390-INV-1","level":"info","message":"INVOICE_CREATED [SupplierInvoice]","result":"SUCCESS","timestamp":"2026-12-10T09:36:16.800Z"}
+{"entityId":"6b1a7290537711eb305b673d","entityIdentifier":"PXTEST_1796895343390-INV-1","level":"info","message":"THREE_WAY_MATCH_EXECUTED [SupplierInvoice]","result":"SUCCESS","timestamp":"2026-12-10T09:36:18.231Z"}
+{"entityId":"6b1a7290537711eb305b673d","entityIdentifier":"PXTEST_1796895343390-INV-1","level":"info","message":"INVOICE_APPROVED [SupplierInvoice]","result":"SUCCESS","timestamp":"2026-12-10T09:36:20.290Z"}
+{"entityId":"6b1a7296537711eb305b6758","entityIdentifier":"PAY-2026-0001","level":"info","message":"PAYMENT_RECORDED [Payment]","result":"SUCCESS","timestamp":"2026-12-10T09:36:22.737Z"}
+{"entityId":"6b1a7297537711eb305b675b","entityIdentifier":"PAY-2026-0002","level":"info","message":"PAYMENT_RECORDED [Payment]","result":"SUCCESS","timestamp":"2026-12-10T09:36:24.286Z"}
+{"entityId":"6b1a6aa8612c2ce0ce48225e","entityIdentifier":"dheveshwar300@gmail.com","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T10:21:30.620Z"}
+{"entityId":"6b1a6aa8612c2ce0ce48225e","entityIdentifier":"dheveshwar300@gmail.com","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T10:28:54.495Z"}
+{"entityId":"6b1a6aa8612c2ce0ce48225e","entityIdentifier":"dheveshwar300@gmail.com","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T10:32:50.818Z"}
+{"entityId":"6b1a6aa8612c2ce0ce48225e","entityIdentifier":"dheveshwar300@gmail.com","level":"info","message":"USER_LOGIN [User]","result":"SUCCESS","timestamp":"2026-12-10T13:06:17.543Z"}

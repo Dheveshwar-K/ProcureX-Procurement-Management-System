@@ -1,26 +1,30 @@
-import path from 'path'; 
-import multer from 'multer'; 
-import uploadToCloudinary from '../utils/uploadToCloudinary.js'; 
-// const storage=multer.diskStorage({
-//     destination:'uploads/', 
-//     filename:(req,file,cb)=>{
-//         cb(null,Date.now()+'-'+file.originalname); 
-//     }
-// }); 
-const storage=multer.memoryStorage(); 
-const fileFilter=(req,file,cb)=>{
-    const allowed=['image/jpeg','image/jpg','image/gif','image/png']; 
-    if(allowed.includes(file.mimetype)){
-        cb(null,true); 
-    }
-    else {
-        cb(new Error('Invalid file type'),false); 
-    }
-}; 
+import multer from "multer";
 
-const upload=multer({
-    storage:storage, 
-    fileFilter:fileFilter, 
-    limits:{fileSize:2*1024*1024}//2MB limit 
-}); 
-export default upload; 
+const storage = multer.memoryStorage();
+
+const fileFilter = (req, file, cb) => {
+  const allowed = [
+    "image/jpeg",
+    "image/jpg",
+    "image/gif",
+    "image/png",
+    "image/webp",
+    "application/pdf",
+    "text/csv",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ];
+  if (allowed.includes(file.mimetype)) {
+    cb(null, true);
+  } else {
+    cb(new Error("Unsupported file type. Allowed: PDF, PNG, JPG, WEBP, CSV, DOCX, XLSX."), false);
+  }
+};
+
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+});
+
+export default upload;

@@ -1,30 +1,50 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../services/UserApi";
 import {
   Mail,
   Lock,
   Eye,
   EyeOff,
-  Activity,
+  Layers,
   ShieldCheck,
   ArrowRight,
   CheckCircle2,
   AlertCircle,
   Loader2,
-  HeartPulse,
-  Sparkles
+  Sparkles,
 } from "lucide-react";
 
-// Import your two 3D illustrations
-import hospitalTeamImg from "../assets/hospital-team-3d.jpg";
-import medicalShieldImg from "../assets/medical-shield-3d.jpg";
+import loginCharacterImg from "../assets/486a9b-6-draft.jpg";
+import spendShieldImg from "../assets/id-9c17-0-image.jpg";
 
-function Login() {
+const SHOWCASE_SLIDES = [
+  {
+    id: "workspace",
+    badge: "3D Smart Workspace",
+    title: "Procurement, Reimagined.",
+    subtitle: "Approve requisitions, track POs, and manage vendors in one unified flow.",
+    image: loginCharacterImg,
+    floatingTag: "99.8% Match Accuracy",
+  },
+  {
+    id: "shield",
+    badge: "Spend Protection",
+    title: "Automated Budget Guardrails.",
+    subtitle: "Real-time 3-way matching and policy enforcement before every rupee is spent.",
+    image: spendShieldImg,
+    floatingTag: "Zero Leakage Control",
+  },
+];
+
+function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [statusMessage, setStatusMessage] = useState({ type: "", text: "" });
+  const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -34,137 +54,147 @@ function Login() {
     try {
       const response = await loginUser({
         email: email.trim(),
-        password: password
+        password,
       });
       setStatusMessage({
         type: "success",
-        text: response.message || "Welcome back! Redirecting to your workspace..."
+        text: response.message || "Authentication verified. Opening ProcureX workspace...",
       });
+      if (onLoginSuccess && response.user) {
+        onLoginSuccess(response.user);
+      }
+      navigate("/");
     } catch (error) {
       setStatusMessage({
         type: "error",
         text:
           error.response?.data?.message ||
           error.message ||
-          "Invalid email or password. Please try again."
+          "Invalid credentials. Please try again.",
       });
     } finally {
       setIsLoading(false);
     }
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eef6fb] via-[#f6fafe] to-[#e7f6f2] flex items-center justify-center p-4 sm:p-6 lg:p-10 font-sans">
-      {/* MAIN STANDARDIZED CARD */}
-      <div className="max-w-5xl w-full bg-white/95 backdrop-blur-xl rounded-[2rem] shadow-[0_24px_60px_-15px_rgba(15,118,110,0.12)] border border-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        
-        {/* LEFT PANEL: SOFT 3D CARTOON ILLUSTRATION SHOWCASE (6 Columns) */}
-        <div className="lg:col-span-6 bg-gradient-to-b from-[#d9eef8] via-[#e4f5f6] to-[#d6f2ec] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
-          
-          {/* Ambient Soft Glows */}
-          <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-white/60 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 -right-16 w-64 h-64 rounded-full bg-teal-300/30 blur-3xl pointer-events-none" />
+  const currentSlide = SHOWCASE_SLIDES[activeSlide];
 
-          {/* Top Brand Pill */}
+  return (
+    <div className="min-h-screen bg-[#f4f7f9] flex items-center justify-center p-4 sm:p-6 lg:p-8 font-sans selection:bg-teal-500 selection:text-white">
+      {/* Main Elevated Card */}
+      <div className="max-w-5xl w-full bg-white rounded-[2rem] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)] border border-slate-200/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+
+        {/* LEFT: Clean 3D Visual Stage */}
+        <div className="lg:col-span-6 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          {/* Ambient 3D Lighting Orbs */}
+          <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-teal-400/20 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-10 -right-20 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl pointer-events-none" />
+
+          {/* Top Brand Bar */}
           <div className="relative z-10 flex items-center justify-between">
-            <div className="inline-flex items-center gap-2.5 bg-white/80 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-sm border border-white">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-teal-500 to-cyan-400 text-white flex items-center justify-center shadow-sm">
-                <Activity className="w-4 h-4 stroke-[2.5]" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-400 to-emerald-300 flex items-center justify-center shadow-lg shadow-teal-500/25">
+                <Layers className="w-5 h-5 text-slate-950 stroke-[2.5]" />
               </div>
               <div>
-                <span className="font-extrabold text-sm text-slate-800 tracking-tight block leading-none">
-                  FixFlow OS
-                </span>
-                <span className="text-[10px] text-teal-600 font-bold uppercase tracking-wider">
-                  Smart Hospital Suite
-                </span>
+                <h1 className="text-lg font-extrabold tracking-tight leading-none">
+                  Procure<span className="text-teal-400">X</span>
+                </h1>
+                <p className="text-[11px] text-slate-400 mt-1 font-medium">
+                  Source-to-Pay Cloud
+                </p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/80 text-teal-700 shadow-sm border border-white">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              System Online
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/10 text-teal-200 backdrop-blur-md border border-white/10">
+              <ShieldCheck className="w-3.5 h-3.5 text-teal-400" />
+              SSO & RBAC
             </span>
           </div>
 
-          {/* CENTER 3D ARTWORK COMPOSITION */}
-          <div className="relative z-10 my-8">
-            {/* Main Isometric Hospital Team Card */}
-            <div className="relative rounded-3xl overflow-hidden shadow-[0_20px_40px_-15px_rgba(14,116,144,0.22)] border-4 border-white/90 bg-white">
-              <img
-                src={hospitalTeamImg}
-                alt="FixFlow 3D Clinical Team"
-                className="w-full h-64 sm:h-72 object-cover object-center transform hover:scale-[1.02] transition-transform duration-500"
-              />
+          {/* Center 3D Illustration Hero */}
+          <div className="relative z-10 my-8 flex flex-col items-center text-center">
+            <div className="relative w-full max-w-[340px] group">
+              {/* Soft 3D Pedestal Glow */}
+              <div className="absolute -inset-2 bg-gradient-to-r from-teal-500/30 to-sky-500/30 rounded-[2rem] blur-xl opacity-75 group-hover:opacity-100 transition duration-500" />
+
+              {/* Main 3D Image Frame */}
+              <div className="relative rounded-[1.75rem] overflow-hidden border-2 border-white/15 bg-slate-900/90 shadow-2xl">
+                <img
+                  src={currentSlide.image}
+                  alt={currentSlide.title}
+                  className="w-full h-64 object-cover object-center transform group-hover:scale-105 transition duration-700 ease-out"
+                />
+
+                {/* Top-Left Floating 3D Pill */}
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-teal-300">
+                  <Sparkles className="w-3 h-3" />
+                  {currentSlide.badge}
+                </div>
+
+                {/* Bottom Floating Stat Pill */}
+                <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 text-slate-900 shadow-lg text-[11px] font-extrabold tracking-tight">
+                  {currentSlide.floatingTag}
+                </div>
+              </div>
             </div>
 
-            {/* Floating 3D Medical Shield Thumbnail Badge (Bottom-Left) */}
-            <div className="hidden sm:flex items-center gap-3 bg-white/95 backdrop-blur-md p-2.5 pr-4 rounded-2xl shadow-lg border border-white absolute -bottom-5 -left-3">
-              <img
-                src={medicalShieldImg}
-                alt="3D Health Shield"
-                className="w-12 h-12 rounded-xl object-cover shadow-sm"
-              />
-              <div>
-                <p className="text-xs font-extrabold text-slate-800 leading-tight">
-                  100% Care Sync
-                </p>
-                <p className="text-[11px] font-medium text-teal-600">
-                  Real-time vitals & rounds
-                </p>
-              </div>
-            </div>
-
-            {/* Floating Live Pulse Pill (Top-Right) */}
-            <div className="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-white absolute -top-4 -right-3">
-              <div className="w-7 h-7 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center">
-                <HeartPulse className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase text-slate-400 leading-none">
-                  Live Telemetry
-                </p>
-                <p className="text-xs font-extrabold text-slate-800">Active</p>
-              </div>
+            {/* Clean Typography Beneath Image */}
+            <div className="mt-6 max-w-xs space-y-2">
+              <h2 className="text-xl font-extrabold tracking-tight text-white">
+                {currentSlide.title}
+              </h2>
+              <p className="text-xs text-slate-300/90 leading-relaxed">
+                {currentSlide.subtitle}
+              </p>
             </div>
           </div>
 
-          {/* Clean Value Proposition Copy */}
-          <div className="relative z-10 text-center sm:text-left mt-2">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-tight">
-              Connected Care, Simplified.
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              One unified portal for clinicians, ward teams, and hospital operations to collaborate effortlessly.
-            </p>
+          {/* Single Clean Slide Switcher (One Menu Plan) */}
+          <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/10">
+            <div className="flex items-center gap-2">
+              {SHOWCASE_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`View ${slide.badge}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${activeSlide === idx
+                      ? "w-8 bg-teal-400"
+                      : "w-2 bg-white/25 hover:bg-white/50"
+                    }`}
+                />
+              ))}
+            </div>
+            <span className="text-[11px] text-slate-400 font-medium">
+              Enterprise Edition v2.4
+            </span>
           </div>
         </div>
 
-        {/* RIGHT PANEL: CLEAN, SINGLE-FOCUS LOGIN FORM (6 Columns) */}
-        <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center bg-white">
+        {/* RIGHT: Focused, Distraction-Free Login Form */}
+        <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center bg-white">
           <div className="max-w-sm w-full mx-auto">
-            
             {/* Header */}
             <div className="mb-8">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 mb-3">
-                <Sparkles className="w-3.5 h-3.5" /> Staff Portal
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Sign In
-              </h1>
-              <p className="text-sm text-slate-500 mt-1.5">
-                Enter your hospital credentials to access your dashboard.
+              <p className="text-xs font-bold uppercase tracking-wider text-teal-600 mb-2">
+                Welcome Back
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Sign in to workspace
+              </h2>
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                Enter your corporate email and password to continue.
               </p>
             </div>
 
-            {/* Inline Status Banner */}
+            {/* Status Alert */}
             {statusMessage.text && (
               <div
-                className={`mb-6 p-3.5 rounded-2xl text-xs sm:text-sm font-medium flex items-start gap-2.5 border ${
-                  statusMessage.type === "success"
-                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                    : "bg-rose-50 text-rose-800 border-rose-200"
-                }`}
+                className={`mb-6 p-3.5 rounded-2xl text-xs font-medium flex items-start gap-2.5 border ${statusMessage.type === "success"
+                    ? "bg-emerald-50/80 text-emerald-800 border-emerald-200"
+                    : "bg-rose-50/80 text-rose-800 border-rose-200"
+                  }`}
               >
                 {statusMessage.type === "success" ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -175,95 +205,65 @@ function Login() {
               </div>
             )}
 
-            {/* Single Standardized Form */}
+            {/* Form */}
             <form onSubmit={handleLogin} className="space-y-5">
-              {/* Work Email */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  Work Email
+                <label className="block text-xs font-bold text-slate-700 mb-2">
+                  Corporate Email
                 </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                <div className="relative group">
+                  <Mail className="w-4 h-4 text-slate-400 group-focus-within:text-teal-600 transition-colors absolute left-4 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
-                    placeholder="name@fixflowhospital.com"
+                    placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3.5 bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
+                    className="w-full pl-11 pr-4 py-3.5 bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
                   />
                 </div>
               </div>
 
-              {/* Password */}
               <div>
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between mb-2">
                   <label className="block text-xs font-bold text-slate-700">
                     Password
                   </label>
-                  <a
-                    href="/forgot-password"
-                    className="text-xs font-semibold text-teal-600 hover:text-teal-700 hover:underline"
-                  >
-                    Forgot password?
-                  </a>
                 </div>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                <div className="relative group">
+                  <Lock className="w-4 h-4 text-slate-400 group-focus-within:text-teal-600 transition-colors absolute left-4 top-1/2 -translate-y-1/2" />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
-                    placeholder="Enter your password"
+                    placeholder="••••••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-11 pr-12 py-3.5 bg-slate-50/80 border border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
+                    className="w-full pl-11 pr-12 py-3.5 bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 rounded-2xl text-sm text-slate-900 placeholder:text-slate-400 outline-none transition"
                   />
                   <button
                     type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1.5 rounded-lg transition cursor-pointer"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
-                    {showPassword ? (
-                      <EyeOff className="w-4 h-4" />
-                    ) : (
-                      <Eye className="w-4 h-4" />
-                    )}
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              {/* Remember Session */}
-              <div className="flex items-center justify-between">
-                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
-                  />
-                  <span className="text-xs font-medium text-slate-600">
-                    Keep me signed in
-                  </span>
-                </label>
-
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400">
-                  <ShieldCheck className="w-3.5 h-3.5 text-teal-500" /> HIPAA Ready
-                </span>
-              </div>
-
-              {/* Primary CTA */}
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white font-bold text-sm shadow-lg shadow-teal-600/20 flex items-center justify-center gap-2 transition disabled:opacity-70 cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-teal-600 text-white font-bold text-sm shadow-lg shadow-slate-900/10 hover:shadow-teal-600/25 flex items-center justify-center gap-2 transition-all duration-200 disabled:opacity-70 cursor-pointer mt-2"
               >
                 {isLoading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Signing In...
+                    Authenticating...
                   </>
                 ) : (
                   <>
-                    Sign In to Dashboard
+                    Sign In
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -271,15 +271,17 @@ function Login() {
             </form>
 
             {/* Footer Link */}
-            <p className="mt-8 pt-6 border-t border-slate-100 text-center text-xs text-slate-500">
-              Need a staff account?{" "}
-              <a
-                href="/register"
-                className="font-bold text-teal-600 hover:text-teal-700 hover:underline"
-              >
-                Request Access →
-              </a>
-            </p>
+            <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+              <p className="text-xs text-slate-500">
+                New employee requester?{" "}
+                <Link
+                  to="/register"
+                  className="font-bold text-teal-600 hover:text-teal-700 hover:underline transition"
+                >
+                  Create an account →
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
 
@@ -288,4 +290,4 @@ function Login() {
   );
 }
 
-export default Login; 
+export default Login;
